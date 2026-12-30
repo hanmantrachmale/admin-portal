@@ -19,6 +19,7 @@ describe('app routes (integration)', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/dashboard');
     const el: HTMLElement = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('app-dashboard-page, app-dashboard')).not.toBeNull();
     expect(el.textContent).toContain('Dashboard');
   });
 
