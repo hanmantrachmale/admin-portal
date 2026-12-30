@@ -43,3 +43,20 @@ To add a feature: create `features/<name>/<name>.routes.ts`, add a lazy route in
 - `errorInterceptor` shows a friendly snackbar for failed HTTP calls and rethrows.
 - `GlobalErrorHandler` logs every uncaught error and notifies the user (skipping HTTP errors already notified).
 - `authTokenInterceptor` is a placeholder that adds a bearer token to API requests when one is stored.
+
+## Backend (.NET 10)
+
+Layered Web API in `backend/` (`AdminPortal.sln`): `Domain` <- `Application` <- `Infrastructure` <- `Api` (composition root).
+
+```bash
+dotnet build backend/AdminPortal.sln
+dotnet test backend/AdminPortal.sln
+dotnet run --project backend/src/AdminPortal.Api   # http://localhost:8080 (Development)
+```
+
+- Environments: `appsettings.json` + `appsettings.{Development,Test,Production}.json`, selected by `ASPNETCORE_ENVIRONMENT`.
+- Versioning: URL segment, e.g. `GET /api/v1/ping`.
+- Swagger UI: `/swagger` (enabled via `Swagger:Enabled`, on in Development and Test).
+- Health: `/health/live`, `/health/ready`.
+- Logging: Serilog, configured under `Serilog` in appsettings; compact JSON console output in Production.
+- Errors: unhandled exceptions return RFC 7807 ProblemDetails; details only in Development.
