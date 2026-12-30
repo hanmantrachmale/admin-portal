@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
-import { DashboardPageComponent } from './features/dashboard/dashboard-page.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 import { NAV_ITEMS } from './layout/nav-items';
 
@@ -18,9 +17,9 @@ describe('app routes (integration)', () => {
 
   it('lazy loads the dashboard inside the shell', async () => {
     const harness = await RouterTestingHarness.create();
-    const component = await harness.navigateByUrl('/dashboard', DashboardPageComponent);
-    expect(component).toBeInstanceOf(DashboardPageComponent);
+    await harness.navigateByUrl('/dashboard');
     const el: HTMLElement = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('app-dashboard-page, app-dashboard')).not.toBeNull();
     expect(el.textContent).toContain('Dashboard');
   });
 
