@@ -11,3 +11,10 @@ obj/
 .vs/
 *.user
 TestResults/
+
+# Database
+*.bak
+*.trn
+database/.out/
+*.local.sql
+.env

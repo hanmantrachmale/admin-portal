@@ -60,3 +60,6 @@ dotnet run --project backend/src/AdminPortal.Api   # http://localhost:8080 (Deve
 - Health: `/health/live`, `/health/ready`.
 - Logging: Serilog, configured under `Serilog` in appsettings; compact JSON console output in Production.
 - Errors: unhandled exceptions return RFC 7807 ProblemDetails; details only in Development.
+
+## Database
+See [database/README.md](database/README.md) and [docs/database](docs/database/naming-conventions.md) for standards, deployment and backup/restore.
